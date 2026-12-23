@@ -21,6 +21,12 @@ accurate, persistent study record tied to the right subject and chapter.**
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Status](https://img.shields.io/badge/status-active%20development-FFB020)
 
+<br />
+
+[![Download latest release](https://img.shields.io/badge/Download-Latest%20Release-FFB020?style=for-the-badge)](https://github.com/Tauseef666-ctrl/Chrono-study/releases)
+[![Report a bug](https://img.shields.io/badge/Report%20a%20bug-FF4D4F?style=for-the-badge)](https://github.com/Tauseef666-ctrl/Chrono-study/issues/new/choose)
+[![Contributing guide](https://img.shields.io/badge/Contributing-Guide-4285F4?style=for-the-badge)](CONTRIBUTING.md)
+
 </div>
 
 ---
@@ -40,8 +46,26 @@ persisted records. No mock numbers, no fake timers, no WebView.
 > engine, CI/CD) is in place; feature screens are being delivered incrementally. See the
 > [changelog](CHANGELOG.md) and [releases](https://github.com/Tauseef666-ctrl/Chrono-study/releases).
 
+<div align="center">
+
+<img src="docs/assets/screenshot.png" alt="Chrono Study dashboard on Android in landscape mode: daily goal ring, study time cards, streak, weekly focus, and bottom navigation for Home, Focus, Library, Planner and Stats" width="820" />
+
+</div>
+
+## Who it's for
+
+- **Students and self-learners** who study in timed focus blocks and want accurate time kept
+  per subject and chapter.
+- **Diploma and exam candidates** (including BTEUP-scheme users) who plan sessions and track
+  chapter progress toward their targets.
+- **Desk-phone users** who want a clean landscape digital clock and screensaver that doubles
+  as a focus timer.
+- **Privacy-minded users** who want an offline, account-free study tool with local backup and
+  export under their own control.
+
 ## Table of contents
 
+- [Who it's for](#who-its-for)
 - [Key features](#key-features)
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
@@ -55,10 +79,12 @@ persisted records. No mock numbers, no fake timers, no WebView.
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
+- [Maintainer notes](#maintainer-notes)
 
 ## Key features
 
 ### 🕒 Landscape clock & screensaver
+
 A large, cinematic digital clock for landscape use: 12/24-hour format, optional seconds, date,
 battery and charging state, selected subject and chapter, a live focus countdown with a circular
 progress ring, today's focused time and goal progress. Optional immersive screensaver mode with
@@ -66,52 +92,59 @@ a low-brightness preference and an inactivity dim interval. Every element is con
 live preview.
 
 ### ⏱️ Reliable focus timer
+
 An explicit, testable state machine — **Idle → Running → Paused → Completed / Cancelled** — with
 pause, resume, finish-early and cancel. The countdown is derived from persisted monotonic
 timestamps, so it stays correct across rotation, backgrounding, process death and device
 restarts. Completion is recorded **exactly once** (idempotent handlers).
 
 ### 📚 Subjects, chapters & progress
+
 Data-driven subjects and chapters (never hard-coded): add, rename, reorder, archive and restore;
 set colours, icons, targets and chapter status (not started → in progress → studied → revision
 needed → completed). Search, filter and select a subject/chapter before a session.
 
 ### 📈 Accurate subject-wise study hours
+
 Only eligible active focus time is counted. Pauses and breaks are excluded. Planned duration is
 never used as actual duration. Each interval belongs to exactly one subject/chapter, and
 historical attribution survives renames, archives and corrections.
 
 ### 📝 Planner, dashboard & analytics
+
 Daily and weekly planner tasks with planned-vs-actual duration, a clean dashboard with streaks
 and goal progress, and an analytics screen with daily/weekly/monthly/all-time filters and
 accessible charts.
 
 ### 🔔 Completion alerts
+
 Sound + vibration, sound only, vibration only or silent — with several bundled tones, preview,
 test, configurable vibration patterns and separate focus/break preferences. Notification
 permission is requested with a clear explanation and handled gracefully when denied.
 
 ### 🎨 Design system
+
 Seven theme presets — **OLED Black, Charcoal, Pure White, Ocean, Amber Focus, Forest, Violet** —
 plus accent colours, dark/light support, accessible contrast, system font scaling and
 reduced-motion support.
 
 ### 💾 Local-first & private
+
 Room + DataStore source of truth, validated JSON backup/restore, CSV export via the system
 document picker, and **no** telemetry or accounts.
 
 ## Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Language | Kotlin 2.0 |
-| UI | Jetpack Compose, Material 3, Navigation Compose |
-| State | ViewModel, Coroutines, Flow |
-| Storage | Room, DataStore (Preferences) |
-| Background | AlarmManager, WorkManager, foreground service (user-initiated sessions) |
-| Serialization | kotlinx.serialization (backup/restore, export) |
-| Build | Gradle (Kotlin DSL), version catalog, Gradle Wrapper |
-| CI/CD | GitHub Actions |
+| Layer         | Technology                                                              |
+| ------------- | ----------------------------------------------------------------------- |
+| Language      | Kotlin 2.0                                                              |
+| UI            | Jetpack Compose, Material 3, Navigation Compose                         |
+| State         | ViewModel, Coroutines, Flow                                             |
+| Storage       | Room, DataStore (Preferences)                                           |
+| Background    | AlarmManager, WorkManager, foreground service (user-initiated sessions) |
+| Serialization | kotlinx.serialization (backup/restore, export)                          |
+| Build         | Gradle (Kotlin DSL), version catalog, Gradle Wrapper                    |
+| CI/CD         | GitHub Actions                                                          |
 
 ## Architecture
 
@@ -132,9 +165,13 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for details.
 ## Getting started
 
 ### Prerequisites
+
 - Android Studio (Ladybug or newer) **or** the Android SDK command-line tools
 - JDK 17
-- Android SDK Platform 35 and Build-Tools 35.0.0
+- Android SDK Platform 35 and Build-Tools 35.0.0 (`compileSdk`/`targetSdk` 35, `minSdk` 26)
+- A device or emulator running Android 8.0 (API 26) or newer
+
+Use the included Gradle wrapper (`./gradlew`); no separate Gradle installation is needed.
 
 ### Build & run
 
@@ -149,12 +186,12 @@ The APK is written to `app/build/outputs/apk/debug/`.
 
 ### Useful tasks
 
-| Command | Purpose |
-| --- | --- |
-| `./gradlew assembleDebug` | Build debug APK |
-| `./gradlew assembleRelease` | Build release APK |
-| `./gradlew testDebugUnitTest` | Run unit tests |
-| `./gradlew lintDebug` | Run Android Lint |
+| Command                       | Purpose           |
+| ----------------------------- | ----------------- |
+| `./gradlew assembleDebug`     | Build debug APK   |
+| `./gradlew assembleRelease`   | Build release APK |
+| `./gradlew testDebugUnitTest` | Run unit tests    |
+| `./gradlew lintDebug`         | Run Android Lint  |
 
 ## Testing
 
@@ -168,10 +205,10 @@ Tests are deterministic — timing logic uses an injectable time provider, so no
 
 ## CI/CD & releases
 
-| Workflow | Trigger | Output |
-| --- | --- | --- |
+| Workflow                                             | Trigger                     | Output                                         |
+| ---------------------------------------------------- | --------------------------- | ---------------------------------------------- |
 | [`android-ci.yml`](.github/workflows/android-ci.yml) | push / PR to `main`, manual | unit tests, lint, debug APK artifact + reports |
-| [`release.yml`](.github/workflows/release.yml) | `v*` tag, manual | release APK attached to a GitHub Release |
+| [`release.yml`](.github/workflows/release.yml)       | `v*` tag, manual            | release APK attached to a GitHub Release       |
 
 **Cut a release** by pushing a version tag:
 
@@ -198,12 +235,12 @@ keyPassword=********
 
 For GitHub Actions, add these repository secrets and `release.yml` signs automatically:
 
-| Secret | Purpose |
-| --- | --- |
-| `KEYSTORE_BASE64` | Base64 of the keystore (`base64 -w0 release.keystore`) |
-| `KEYSTORE_PASSWORD` | Keystore password |
-| `KEY_ALIAS` | Key alias |
-| `KEY_PASSWORD` | Key password |
+| Secret              | Purpose                                                |
+| ------------------- | ------------------------------------------------------ |
+| `KEYSTORE_BASE64`   | Base64 of the keystore (`base64 -w0 release.keystore`) |
+| `KEYSTORE_PASSWORD` | Keystore password                                      |
+| `KEY_ALIAS`         | Key alias                                              |
+| `KEY_PASSWORD`      | Key password                                           |
 
 Without the secrets the release workflow still publishes an APK — signed with the debug key.
 
@@ -225,13 +262,13 @@ Without the secrets the release workflow still publishes an APK — signed with 
 
 Core Room entities:
 
-| Entity | Purpose |
-| --- | --- |
-| `Subject` | name, description, colour/icon, target duration, sort order, archive state |
-| `Chapter` | subject reference, name, unit label, progress status, notes, sort order, archive state |
-| `StudySession` | subject/chapter, planned & actual duration, start/end, paused time, state, note |
-| `PlannerTask` | subject/chapter, planned dates/times & duration, status, notes |
-| `DailyGoal` | date key and target duration |
+| Entity         | Purpose                                                                                |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `Subject`      | name, description, colour/icon, target duration, sort order, archive state             |
+| `Chapter`      | subject reference, name, unit label, progress status, notes, sort order, archive state |
+| `StudySession` | subject/chapter, planned & actual duration, start/end, paused time, state, note        |
+| `PlannerTask`  | subject/chapter, planned dates/times & duration, status, notes                         |
+| `DailyGoal`    | date key and target duration                                                           |
 
 Derived values (totals, streaks, charts) are calculated from saved sessions rather than stored
 as fragile caches.
@@ -261,6 +298,12 @@ changes are easy to review.
 ## License
 
 Released under the [MIT License](LICENSE) © Tauseef.
+
+## Maintainer notes
+
+- **Social preview:** GitHub does not expose the repository social preview through its API.
+  Upload [`docs/social-preview.png`](docs/social-preview.png) (1280 × 640) manually in
+  **Settings → Social preview**.
 
 ---
 
