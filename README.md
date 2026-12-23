@@ -27,6 +27,10 @@ accurate, persistent study record tied to the right subject and chapter.**
 [![Report a bug](https://img.shields.io/badge/Report%20a%20bug-FF4D4F?style=for-the-badge)](https://github.com/Tauseef666-ctrl/Chrono-study/issues/new/choose)
 [![Contributing guide](https://img.shields.io/badge/Contributing-Guide-4285F4?style=for-the-badge)](CONTRIBUTING.md)
 
+<br />
+
+<img src="docs/assets/screenshot.png" alt="Chrono Study dashboard on Android in landscape mode: daily goal ring, study time cards, streak, weekly focus, and bottom navigation for Home, Focus, Library, Planner and Stats" width="820" />
+
 </div>
 
 ---
@@ -45,12 +49,6 @@ persisted records. No mock numbers, no fake timers, no WebView.
 > **Project status:** active development. Core foundation (design system, data layer, timer
 > engine, CI/CD) is in place; feature screens are being delivered incrementally. See the
 > [changelog](CHANGELOG.md) and [releases](https://github.com/Tauseef666-ctrl/Chrono-study/releases).
-
-<div align="center">
-
-<img src="docs/assets/screenshot.png" alt="Chrono Study dashboard on Android in landscape mode: daily goal ring, study time cards, streak, weekly focus, and bottom navigation for Home, Focus, Library, Planner and Stats" width="820" />
-
-</div>
 
 ## Who it's for
 
